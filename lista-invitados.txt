@@ -1,0 +1,6 @@
+# Invitados personalizados: una línea por invitado
+#   Nombre | pases | slug (pases y slug opcionales)
+# Ejemplo:  Familia Pérez | 2
+# Por ahora el cliente pidió solo dos páginas sin nombre:
+#   /         -> 1 pase
+#   /2-pases/ -> 2 pases

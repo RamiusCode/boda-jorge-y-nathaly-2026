@@ -1,0 +1,47 @@
+---
+// FotosPar.astro — Dos fotos verticales tipo polaroid, escalonadas:
+// la primera arriba a la izquierda, la segunda más abajo a la derecha,
+// montada un poco sobre la primera.
+// Las imágenes van recortadas en 3:4 (vertical) para que no se corten caras.
+import FotoPolaroid from "./FotoPolaroid.astro";
+
+interface Props {
+  /** Foto de la izquierda (arriba) */
+  a: string;
+  /** Foto de la derecha (abajo) */
+  b: string;
+}
+
+const { a, b } = Astro.props;
+---
+
+<div class="fotos-par">
+  <div class="foto-izq">
+    <FotoPolaroid src={a} rotacion={-5} vertical />
+  </div>
+  <div class="foto-der">
+    <FotoPolaroid src={b} rotacion={5} vertical />
+  </div>
+</div>
+
+<style>
+  .fotos-par {
+    display: flex;
+    align-items: flex-start;
+    width: 100%;
+  }
+
+  .foto-izq {
+    position: relative;
+    z-index: 1;
+    width: 54%;
+  }
+
+  .foto-der {
+    position: relative;
+    z-index: 2;
+    width: 54%;
+    margin-left: -8%;
+    margin-top: 4.5rem;
+  }
+</style>

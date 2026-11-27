@@ -1,0 +1,185 @@
+---
+// src/components/Invitacion.astro
+// Contenido completo de la invitación. Recibe el invitado como props para que
+// tanto la invitación genérica (/) como las personalizadas (/[slug]/) usen
+// exactamente el mismo diseño.
+interface Props {
+  /** Nombre del invitado. Si va vacío o null, se muestra la versión genérica. */
+  nombre?: string | null;
+  /** Cantidad de pases. */
+  pases?: number;
+}
+
+const { nombre = null, pases = 1 } = Astro.props;
+
+import Layout from "../layouts/Layout.astro";
+import Portada from "./Portada.astro";
+import NombresFlores from "./NombresFlores.astro";
+import Dedicatoria from "./Dedicatoria.astro";
+import TarjetaFecha from "./TarjetaFecha.astro";
+import TarjetaCeremonia from "./TarjetaCeremonia.astro";
+import TarjetaVersiculoAmor from "./TarjetaVersiculoAmor.astro";
+import TarjetaInvitado from "./TarjetaInvitado.astro";
+import TarjetaRecepcion from "./TarjetaRecepcion.astro";
+import TarjetaItinerario from "./TarjetaItinerario.astro";
+import FotosPar from "./FotosPar.astro";
+import TarjetaVestimenta from "./TarjetaVestimenta.astro";
+import TarjetaRegalos from "./TarjetaRegalos.astro";
+import TarjetaRestriccion from "./TarjetaRestriccion.astro";
+import TarjetaProhibido from "./TarjetaProhibido.astro";
+import TarjetaConfirmar from "./TarjetaConfirmar.astro";
+import TarjetaDespedida from "./TarjetaDespedida.astro";
+import Versiculo from "./versiculo.astro";
+---
+
+<Layout title="Jorge & Nathaly">
+    <Portada />
+
+    <div id="contenido-principal">
+        <!-- 1. NOMBRES DE LOS NOVIOS -->
+        <NombresFlores />
+
+        <!-- 2. ¡NOS CASAMOS! -->
+        <Dedicatoria />
+
+        <section class="relative pt-0 pb-28 overflow-hidden -mt-24 z-10">
+            <div
+                class="relative mx-auto"
+                style="max-width:380px; padding: 0 10px;"
+            >
+                <!-- 3. APARTA LA FECHA + CUENTA REGRESIVA — izquierda -->
+                <div class="relative z-[1] w-[58%] mr-auto">
+                    <TarjetaFecha />
+                </div>
+
+                <!-- 4. BENDICIÓN Y NUESTROS PADRES — derecha -->
+                <div
+                    class="relative z-[2] w-[58%] ml-auto"
+                    style="margin-top: -40px;"
+                >
+                    <TarjetaCeremonia />
+                </div>
+
+                <!-- 5. VERSÍCULO 1 CORINTIOS 13:7 — izquierda -->
+                <div
+                    class="relative z-[3] w-[58%] mr-auto"
+                    style="margin-top: -30px;"
+                >
+                    <TarjetaVersiculoAmor />
+                </div>
+
+                <!-- 5a. PAR DE FOTOS — entre versículo e invitado -->
+                <div
+                    class="relative z-[4] w-[94%] mx-auto"
+                    style="margin-top: -30px;"
+                >
+                    <FotosPar a="/imagenes/par1-a.webp" b="/imagenes/par1-b.webp" />
+                </div>
+
+                <!-- 5b. NOMBRE DEL INVITADO — centrada -->
+                <div
+                    class="relative z-[4] w-[82%] mx-auto"
+                    style="margin-top: -25px;"
+                >
+                    <TarjetaInvitado nombre={nombre} pases={pases} />
+                </div>
+
+                <!-- 6. CEREMONIA Y RECEPCIÓN — derecha -->
+                <div
+                    class="relative z-[4] w-[58%] ml-auto"
+                    style="margin-top: -40px;"
+                >
+                    <TarjetaRecepcion />
+                </div>
+
+                <!-- 7. ITINERARIO — izquierda -->
+                <div
+                    class="relative z-[5] w-[58%] mr-auto"
+                    style="margin-top: -20px;"
+                >
+                    <TarjetaItinerario />
+                </div>
+
+                <!-- 7b. PAR DE FOTOS — entre itinerario y vestimenta -->
+                <div
+                    class="relative z-[6] w-[94%] mx-auto"
+                    style="margin-top: -40px;"
+                >
+                    <FotosPar a="/imagenes/par2-a.webp" b="/imagenes/par2-b.webp" />
+                </div>
+
+                <!-- 8. VESTIMENTA — derecha -->
+                <div
+                    class="relative z-[6] w-[45%] ml-auto"
+                    style="margin-top: -60px;"
+                >
+                    <TarjetaVestimenta />
+                </div>
+
+                <!-- 9. SUGERENCIA DE REGALO (QR) — izquierda -->
+                <div
+                    class="relative z-[7] w-[58%] mr-auto"
+                    style="margin-top: -60px;"
+                >
+                    <TarjetaRegalos />
+                </div>
+
+                <!-- 10. LLUVIA DE SOBRES — derecha -->
+                <div
+                    class="relative z-[8] w-[58%] ml-auto"
+                    style="margin-top: -20px;"
+                >
+                    <TarjetaRestriccion />
+                </div>
+
+                <!-- 11. SÓLO ADULTOS — izquierda -->
+                <div
+                    class="relative z-[9] w-[45%] mr-auto"
+                    style="margin-top: -100px;"
+                >
+                    <TarjetaProhibido />
+                </div>
+
+                <!-- 12. CONFIRMAR — derecha -->
+                <div
+                    class="relative z-[10] w-[58%] ml-auto"
+                    style="margin-top: -120px;"
+                >
+                    <TarjetaConfirmar />
+                </div>
+
+                <!-- 12b. PAR DE FOTOS — debajo de confirmar asistencia -->
+                <div
+                    class="relative z-[11] w-[94%] mx-auto"
+                    style="margin-top: -40px;"
+                >
+                    <FotosPar a="/imagenes/par3-a.webp" b="/imagenes/par3-b.webp" />
+                </div>
+
+                <!-- 15. MENSAJE A FAMILIA Y AMIGOS — izquierda -->
+                <div
+                    class="relative z-[13] w-[58%] mr-auto"
+                    style="margin-top: -40px;"
+                >
+                    <TarjetaDespedida />
+                </div>
+
+                <!-- 16. PAR DE FOTOS — entre despedida y versículo final -->
+                <div
+                    class="relative z-[14] w-[94%] mx-auto"
+                    style="margin-top: -20px;"
+                >
+                    <FotosPar a="/imagenes/par4-a.webp" b="/imagenes/par4-b.webp" />
+                </div>
+
+                <!-- 17. VERSÍCULO FINAL (ECLESIASTÉS 4:12) — centrado, cierra la invitación -->
+                <div
+                    class="relative z-[15] w-[58%] mx-auto"
+                    style="margin-top: -20px;"
+                >
+                    <Versiculo />
+                </div>
+            </div>
+        </section>
+    </div>
+</Layout>

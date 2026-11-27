@@ -1,0 +1,44 @@
+---
+// Lluvia de sobres (ocupa el lugar que antes tenía la mesa de regalos)
+---
+<div class="tarjeta-restriccion w-full">
+  <div class="bg-[#f5f0e8] shadow-xl overflow-hidden">
+    <div class="px-3 py-6 text-center">
+
+      <h2 class="font-cormorant text-base text-[#c8b194] uppercase font-semibold leading-tight mb-1">Lluvia de Sobres</h2>
+
+      <div class="flex items-center gap-2 mb-2">
+        <div class="flex-1 h-px bg-[#c8b194]"></div>
+        <span class="text-[#c8b194] text-[10px]">✦</span>
+        <div class="flex-1 h-px bg-[#c8b194]"></div>
+      </div>
+
+      <div class="flex justify-center mb-2">
+        <img src="/iconos/lluvia-sobre.png" alt="Lluvia de sobres" class="w-12 h-12 object-contain verde-filter" />
+      </div>
+
+      <p class="font-cormorant text-sm text-[#4d5441] leading-snug mb-2">
+        También habrá lluvia de sobres el día del evento.
+      </p>
+
+    </div>
+  </div>
+</div>
+
+<style>
+  .verde-filter {
+    filter: brightness(0) saturate(100%) invert(29%) sepia(30%) saturate(600%) hue-rotate(115deg) brightness(80%) contrast(90%);
+  }
+</style>
+
+<script>
+  import { gsap } from "gsap";
+  import { ScrollTrigger } from "gsap/ScrollTrigger";
+  gsap.registerPlugin(ScrollTrigger);
+  gsap.fromTo(".tarjeta-restriccion",
+    { opacity: 0, y: 40 },
+    { opacity: 1, y: 0, duration: 1, ease: "power3.out",
+      scrollTrigger: { trigger: ".tarjeta-restriccion", start: "top 90%", toggleActions: "play none none reset" }
+    }
+  );
+</script>
