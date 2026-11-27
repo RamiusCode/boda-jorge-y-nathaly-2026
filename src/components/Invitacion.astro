@@ -6,11 +6,12 @@
 interface Props {
   /** Nombre del invitado. Si va vacío o null, se muestra la versión genérica. */
   nombre?: string | null;
-  /** Cantidad de pases. */
-  pases?: number;
+  /** Cantidad de pases. Si no se pasa (o es 0), la invitación va SIN tarjeta de pase. */
+  pases?: number | null;
 }
 
-const { nombre = null, pases = 1 } = Astro.props;
+const { nombre = null, pases = null } = Astro.props;
+const conPase = !!pases && pases >= 1;
 
 import Layout from "../layouts/Layout.astro";
 import Portada from "./Portada.astro";
@@ -47,15 +48,18 @@ import Versiculo from "./versiculo.astro";
                 class="relative mx-auto"
                 style="max-width:380px; padding: 0 10px;"
             >
-                <!-- 2b. PASE DEL INVITADO — centrada, justo debajo de la foto de "¡Nos Casamos!" -->
-                <div class="relative z-[1] w-[82%] mx-auto">
-                    <TarjetaInvitado nombre={nombre} pases={pases} />
-                </div>
+                <!-- 2b. PASE DEL INVITADO — centrada, justo debajo de la foto de "¡Nos Casamos!".
+                     Sólo en los links con pase (/pase-1, /pase-2, invitados con nombre) -->
+                {conPase && (
+                    <div class="relative z-[1] w-[82%] mx-auto">
+                        <TarjetaInvitado nombre={nombre} pases={pases ?? 1} />
+                    </div>
+                )}
 
                 <!-- 3. APARTA LA FECHA + CUENTA REGRESIVA — izquierda -->
                 <div
                     class="relative z-[1] w-[58%] mr-auto"
-                    style="margin-top: -20px;"
+                    style={conPase ? "margin-top: -20px;" : undefined}
                 >
                     <TarjetaFecha />
                 </div>

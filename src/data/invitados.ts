@@ -15,7 +15,7 @@ export interface Invitado {
 }
 
 /** Rutas que ya usa el sitio y que por lo tanto no puede tomar un invitado. */
-const SLUGS_RESERVADOS = new Set(["enlaces", "index", "2-pases"]);
+const SLUGS_RESERVADOS = new Set(["enlaces", "index", "2-pases", "pase-1", "pase-2"]);
 
 const ARCHIVO = fileURLToPath(new URL("../../lista-invitados.txt", import.meta.url));
 
