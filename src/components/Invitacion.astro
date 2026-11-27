@@ -47,8 +47,16 @@ import Versiculo from "./versiculo.astro";
                 class="relative mx-auto"
                 style="max-width:380px; padding: 0 10px;"
             >
+                <!-- 2b. PASE DEL INVITADO — centrada, justo debajo de la foto de "¡Nos Casamos!" -->
+                <div class="relative z-[1] w-[82%] mx-auto">
+                    <TarjetaInvitado nombre={nombre} pases={pases} />
+                </div>
+
                 <!-- 3. APARTA LA FECHA + CUENTA REGRESIVA — izquierda -->
-                <div class="relative z-[1] w-[58%] mr-auto">
+                <div
+                    class="relative z-[1] w-[58%] mr-auto"
+                    style="margin-top: -20px;"
+                >
                     <TarjetaFecha />
                 </div>
 
@@ -68,20 +76,12 @@ import Versiculo from "./versiculo.astro";
                     <TarjetaVersiculoAmor />
                 </div>
 
-                <!-- 5a. PAR DE FOTOS — entre versículo e invitado -->
+                <!-- 5a. PAR DE FOTOS — entre versículo y ceremonia -->
                 <div
                     class="relative z-[4] w-[94%] mx-auto"
                     style="margin-top: -30px;"
                 >
-                    <FotosPar a="/imagenes/par1-a.webp" b="/imagenes/par1-b.webp" />
-                </div>
-
-                <!-- 5b. NOMBRE DEL INVITADO — centrada -->
-                <div
-                    class="relative z-[4] w-[82%] mx-auto"
-                    style="margin-top: -25px;"
-                >
-                    <TarjetaInvitado nombre={nombre} pases={pases} />
+                    <FotosPar a="/imagenes/par1-a.webp" b="/imagenes/par1-b.webp" invertido />
                 </div>
 
                 <!-- 6. CEREMONIA Y RECEPCIÓN — derecha -->
@@ -105,7 +105,7 @@ import Versiculo from "./versiculo.astro";
                     class="relative z-[6] w-[94%] mx-auto"
                     style="margin-top: -40px;"
                 >
-                    <FotosPar a="/imagenes/par2-a.webp" b="/imagenes/par2-b.webp" />
+                    <FotosPar a="/imagenes/par2-a.webp" b="/imagenes/par2-b.webp" invertido />
                 </div>
 
                 <!-- 8. VESTIMENTA — derecha -->
@@ -169,7 +169,7 @@ import Versiculo from "./versiculo.astro";
                     class="relative z-[14] w-[94%] mx-auto"
                     style="margin-top: -20px;"
                 >
-                    <FotosPar a="/imagenes/par4-a.webp" b="/imagenes/par4-b.webp" />
+                    <FotosPar a="/imagenes/par4-a.webp" b="/imagenes/par4-b.webp" invertido />
                 </div>
 
                 <!-- 17. VERSÍCULO FINAL (ECLESIASTÉS 4:12) — centrado, cierra la invitación -->

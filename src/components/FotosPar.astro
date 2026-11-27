@@ -10,17 +10,22 @@ interface Props {
   a: string;
   /** Foto de la derecha (abajo) */
   b: string;
+  /** true = espejado: la primera foto arriba a la DERECHA y la segunda abajo a la izquierda
+   *  (para cuando la tarjeta de arriba está a la izquierda) */
+  invertido?: boolean;
 }
 
-const { a, b } = Astro.props;
+const { a, b, invertido = false } = Astro.props;
 ---
 
-<div class="fotos-par">
+<div class:list={["fotos-par", { invertido }]}>
+  <!-- Cada foto se inclina hacia su lado (hacia afuera); al espejar el par,
+       también se espeja la inclinación -->
   <div class="foto-izq">
-    <FotoPolaroid src={a} rotacion={-5} vertical />
+    <FotoPolaroid src={a} rotacion={invertido ? 5 : -5} vertical />
   </div>
   <div class="foto-der">
-    <FotoPolaroid src={b} rotacion={5} vertical />
+    <FotoPolaroid src={b} rotacion={invertido ? -5 : 5} vertical />
   </div>
 </div>
 
@@ -43,5 +48,15 @@ const { a, b } = Astro.props;
     width: 54%;
     margin-left: -8%;
     margin-top: 4.5rem;
+  }
+
+  /* Espejado: primera foto a la derecha, segunda más abajo a la izquierda */
+  .fotos-par.invertido {
+    flex-direction: row-reverse;
+  }
+
+  .fotos-par.invertido .foto-der {
+    margin-left: 0;
+    margin-right: -8%;
   }
 </style>
